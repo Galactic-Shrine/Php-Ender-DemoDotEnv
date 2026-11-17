@@ -1,0 +1,32 @@
+{
+    "schema": 1,
+    "parameters": {
+        "framework": {
+            "name": "Ender DotEnv",
+            "locale": "fr",
+            "locales": [
+                "fr",
+                "en"
+            ]
+        },
+        "demo": {
+            "greeting": "Bonjour Ender"
+        }
+    },
+    "modules": [],
+    "services": {
+        "App\\Command\\HelloCommand": {
+            "class": "App\\Command\\HelloCommand",
+            "arguments": [
+                {
+                    "parameter": "demo.greeting"
+                }
+            ]
+        }
+    },
+    "commands": [
+        "App\\Command\\HelloCommand"
+    ],
+    "routes": [],
+    "environments": []
+}

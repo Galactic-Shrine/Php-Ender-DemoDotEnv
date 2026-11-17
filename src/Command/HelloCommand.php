@@ -5,11 +5,12 @@ use GalacticShrine\Ender\Console\Command\CommandInterface;
 use GalacticShrine\Ender\Console\Output\OutputInterface;
 final class HelloCommand implements CommandInterface
 {
+    public function __construct(private readonly string $Greeting) {}
     public function GetName(): string { return 'hello'; }
     public function GetDescription(): string { return 'Print a greeting.'; }
     public function Execute(array $Arguments, OutputInterface $Output): int
     {
-        $Output->Writeln((string) ($_SERVER['DEMO_GREETING'] ?? getenv('DEMO_GREETING') ?: 'Missing greeting'));
+        $Output->Writeln($this->Greeting);
         return 0;
     }
 }
